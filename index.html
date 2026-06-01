@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shrabon Talukder — Next.js Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --li-blue: #0A66C2;
+    --li-blue-dark: #004182;
+    --li-blue-light: #EAF4FF;
+    --li-blue-mid: #70B5F9;
+    --li-ink: #191919;
+    --li-body: #3D3D3D;
+    --li-muted: #666666;
+    --li-border: #E0E0E0;
+    --li-bg: #F3F2EF;
+    --li-white: #FFFFFF;
+    --li-tag: #EEF3F8;
+    --li-tag-text: #0A66C2;
+    --accent: #0A66C2;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--li-bg);
+    color: var(--li-body);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+
+  /* ── LAYOUT ── */
+  .page-wrap {
+    max-width: 860px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  /* ── PRINT BUTTON ── */
+
+  /* ── CARD BASE ── */
+  .card {
+    background: var(--li-white);
+    border-radius: 8px;
+    border: 1px solid var(--li-border);
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #004182 0%, #0A66C2 60%, #1275CF 100%);
+    padding: 36px 32px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 30%;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  img.avatar {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    border: 3px solid rgba(255,255,255,0.85);
+    object-fit: cover;
+    flex-shrink: 0;
+    display: block;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.22);
+  }
+.hero-text { flex: 1; min-width: 0; }
+  .hero-name {
+    font-family: 'Source Serif 4', serif;
+    font-size: clamp(24px, 5vw, 34px);
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+  .hero-role {
+    font-size: 15px;
+    color: rgba(255,255,255,0.88);
+    font-weight: 400;
+    margin-bottom: 14px;
+    letter-spacing: 0.01em;
+  }
+  .hero-role strong { color: #fff; font-weight: 600; }
+  .hero-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+  .hero-contacts a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: color .15s;
+  }
+  .hero-contacts a:hover { color: #fff; text-decoration: underline; }
+  .hero-contacts svg { width: 13px; height: 13px; opacity: .8; flex-shrink: 0; }
+
+  /* ── OPEN TO WORK BADGE ── */
+  .otw-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12.5px;
+    color: #fff;
+    font-weight: 500;
+    margin-top: 14px;
+  }
+  .otw-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #5EE590;
+    flex-shrink: 0;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-head {
+    padding: 20px 24px 4px;
+    border-bottom: 1px solid var(--li-border);
+    margin-bottom: 16px;
+  }
+  .section-head h2 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--li-ink);
+    letter-spacing: -0.01em;
+  }
+  .section-body { padding: 0 24px 20px; }
+
+  /* ── SUMMARY ── */
+  .summary-text {
+    font-size: 14.5px;
+    color: var(--li-body);
+    line-height: 1.75;
+    max-width: 680px;
+  }
+  .summary-text strong { color: var(--li-blue); font-weight: 600; }
+
+  /* ── HIGHLIGHT STRIP ── */
+  .highlight-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px;
+    background: var(--li-border);
+    border-top: 1px solid var(--li-border);
+    border-bottom: 1px solid var(--li-border);
+    margin-bottom: 0;
+  }
+  .highlight-item {
+    background: var(--li-white);
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .highlight-num {
+    font-family: 'Source Serif 4', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--li-blue);
+    line-height: 1;
+  }
+  .highlight-label {
+    font-size: 11.5px;
+    color: var(--li-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-item {
+    display: flex;
+    gap: 16px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--li-border);
+    position: relative;
+  }
+  .exp-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .exp-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    background: var(--li-blue-light);
+    border: 1px solid var(--li-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--li-blue);
+    flex-shrink: 0;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .exp-main { flex: 1; min-width: 0; }
+  .exp-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--li-ink);
+    line-height: 1.3;
+  }
+  .exp-company {
+    font-size: 13.5px;
+    color: var(--li-blue);
+    font-weight: 500;
+    margin-top: 1px;
+  }
+  .exp-company a { color: inherit; text-decoration: none; }
+  .exp-company a:hover { text-decoration: underline; }
+  .exp-meta {
+    font-size: 12.5px;
+    color: var(--li-muted);
+    margin: 3px 0 10px;
+  }
+  .exp-bullets {
+    list-style: none;
+    padding: 0;
+  }
+  .exp-bullets li {
+    font-size: 13.5px;
+    color: var(--li-body);
+    line-height: 1.65;
+    padding-left: 14px;
+    position: relative;
+    margin-bottom: 5px;
+  }
+  .exp-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--li-blue);
+    font-size: 10px;
+    top: 4px;
+  }
+  .exp-bullets li strong { color: var(--li-ink); font-weight: 600; }
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #EAF7EE;
+    color: #1A7F37;
+    border: 1px solid #B5DFC2;
+    border-radius: 12px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #1A7F37; }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .proj-card {
+    background: var(--li-bg);
+    border: 1px solid var(--li-border);
+    border-radius: 8px;
+    padding: 16px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .proj-card:hover {
+    border-color: var(--li-blue-mid);
+    box-shadow: 0 2px 12px rgba(10,102,194,0.08);
+  }
+  .proj-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--li-ink);
+    margin-bottom: 4px;
+  }
+  .proj-url {
+    font-size: 12px;
+    color: var(--li-blue);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .proj-url:hover { text-decoration: underline; }
+  .proj-desc {
+    font-size: 12.5px;
+    color: var(--li-muted);
+    margin-top: 6px;
+    line-height: 1.55;
+  }
+  .proj-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 10px;
+  }
+  .tech-pill {
+    background: var(--li-tag);
+    color: var(--li-tag-text);
+    border-radius: 12px;
+    padding: 2px 9px;
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .skill-group-title {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--li-muted);
+    margin-bottom: 8px;
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .skill-tag {
+    background: var(--li-tag);
+    color: var(--li-ink);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 12.5px;
+    font-weight: 500;
+    border: 1px solid transparent;
+    transition: border-color .15s;
+  }
+  .skill-tag:hover { border-color: var(--li-blue-mid); }
+  .skill-tag.primary {
+    background: var(--li-blue);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* ── EDUCATION ── */
+  .edu-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .edu-icon {
+    width: 40px; height: 40px;
+    border-radius: 6px;
+    background: var(--li-blue-light);
+    border: 1px solid var(--li-border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+  .edu-degree { font-size: 14.5px; font-weight: 600; color: var(--li-ink); }
+  .edu-school { font-size: 13.5px; color: var(--li-body); margin-top: 2px; }
+  .edu-year { font-size: 12.5px; color: var(--li-muted); margin-top: 2px; }
+
+  /* ── SIDEBAR-STYLE TWO-COL ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  /* ── FOOTER STRIP ── */
+  .resume-footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: var(--li-muted);
+    border-top: 1px solid var(--li-border);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .page-wrap { padding: 12px 10px 40px; }
+    .hero { padding: 24px 18px 20px; }
+    .hero-inner { flex-direction: column; gap: 14px; }
+    img.avatar {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    border: 3px solid rgba(255,255,255,0.85);
+    object-fit: cover;
+    flex-shrink: 0;
+    display: block;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.22);
+  }
+.hero-name { font-size: 24px; }
+    .section-head { padding: 16px 16px 4px; }
+    .section-body { padding: 0 16px 16px; }
+    .highlight-strip { grid-template-columns: repeat(2, 1fr); }
+    .two-col { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .exp-logo { width: 36px; height: 36px; font-size: 13px; }
+    .highlight-item { padding: 12px 14px; }
+  }
+
+  @media (max-width: 380px) {
+    .hero-contacts { gap: 6px 12px; }
+    .hero-name { font-size: 21px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+<!-- ══ HERO CARD ══ -->
+  <div class="card">
+    <div class="hero">
+      <div class="hero-inner">
+        <img class="avatar" src="https://media.licdn.com/dms/image/v2/D5603AQGU_LvLMrXBmw/profile-displayphoto-crop_800_800/B56Z2GNIK3KoAI-/0/1776073083218?e=1781740800&v=beta&t=UJwaiwxTh-5hCVVkSx8ub9PEctvlIJhWxsDvdRE0-Xg" alt="Shrabon Talukder" loading="eager" />
+        <div class="hero-text">
+          <h1 class="hero-name">Shrabon Talukder</h1>
+          <p class="hero-role"><strong>Next.js Developer</strong> · Frontend Engineer · Sylhet, Bangladesh</p>
+          <div class="hero-contacts">
+            <a href="mailto:getshrabon@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              getshrabon@gmail.com
+            </a>
+            <a href="tel:01737982907">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.72 12 19.79 19.79 0 0 1 1.55 3.5 2 2 0 0 1 3.51 1H6.5a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.55 8.77a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.5 16l.42.92Z"/></svg>
+              +880 1737-982907
+            </a>
+            <a href="https://linkedin.com/in/get-shrabon" target="_blank">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              linkedin.com/in/get-shrabon
+            </a>
+            <a href="https://github.com/get-shrabon" target="_blank">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              github.com/get-shrabon
+            </a>
+            <a href="https://linkybuddy.com" target="_blank">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              linkybuddy.com
+            </a>
+          </div>
+          <div class="otw-badge">
+            <span class="otw-dot"></span>
+            Open to Next.js Developer roles
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats strip -->
+    <div class="highlight-strip">
+      <div class="highlight-item">
+        <span class="highlight-num">3+</span>
+        <span class="highlight-label">Years Experience</span>
+      </div>
+      <div class="highlight-item">
+        <span class="highlight-num">5+</span>
+        <span class="highlight-label">Live Products</span>
+      </div>
+      <div class="highlight-item">
+        <span class="highlight-num">Next.js</span>
+        <span class="highlight-label">Primary Stack</span>
+      </div>
+      <div class="highlight-item">
+        <span class="highlight-num">Remote</span>
+        <span class="highlight-label">Work Ready</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SUMMARY ══ -->
+  <div class="card">
+    <div class="section-head"><h2>About</h2></div>
+    <div class="section-body">
+      <p class="summary-text">
+        Frontend engineer specializing in <strong>Next.js</strong> and the modern React ecosystem, with 3+ years building production applications. Currently shipping full-stack marketing tools at a digital agency — from AI-powered audit dashboards to SEO automation tools — primarily with <strong>Next.js 14 App Router, TypeScript, Tailwind CSS,</strong> and <strong>AI/LLM API integrations</strong>. Proven track record of taking products from zero to live with clean architecture, strong performance discipline, and minimal supervision in remote environments.
+      </p>
+    </div>
+  </div>
+
+  <!-- ══ EXPERIENCE ══ -->
+  <div class="card">
+    <div class="section-head"><h2>Experience</h2></div>
+    <div class="section-body">
+
+      <!-- Current -->
+      <div class="exp-item">
+        <div class="exp-logo">RF</div>
+        <div class="exp-main">
+          <div class="exp-title">
+            Next.js Developer
+            <span class="live-badge"><span class="live-dot"></span> Current</span>
+          </div>
+          <div class="exp-company">Rankersfly · Remote</div>
+          <div class="exp-meta">2024 – Present · On-site · Full-time</div>
+          <ul class="exp-bullets">
+            <li>Architected and launched <strong>linkybuddy.com</strong> — a full-stack link-in-bio &amp; marketing tool, built end-to-end with Next.js App Router, TypeScript, and Tailwind CSS.</li>
+            <li>Building <strong>AI Website Audit Tool</strong> — automated site analysis with LLM-powered insights, integrating OpenAI APIs with Next.js server actions and streaming responses.</li>
+            <li>Developed a <strong>Reddit Help Chatbot</strong> — AI-driven Q&amp;A assistant using RAG patterns and real-time data fetching within a Next.js full-stack architecture.</li>
+            <li>Building <strong>AI Scoreboard</strong> — dynamic ranking/scoring system with AI-generated analysis, server-side rendering for SEO, and real-time updates via React Query.</li>
+            <li>Implemented CI/CD pipelines, environment configuration, and deployment workflows on Vercel for all projects.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- MyDynamicVA -->
+      <div class="exp-item">
+        <div class="exp-logo">MD</div>
+        <div class="exp-main">
+          <div class="exp-title">Web Developer</div>
+          <div class="exp-company">MyDynamicVA · Remote</div>
+          <div class="exp-meta">2023 – 2024 · Remote</div>
+          <ul class="exp-bullets">
+            <li>Built scalable <strong>React.js &amp; Next.js</strong> applications with optimized component architecture and performance tuning across multiple client projects.</li>
+            <li>Developed WordPress plugins and integrated site builders with custom functionality using PHP &amp; React.</li>
+            <li>Implemented reusable component libraries and efficient Zustand/React Query state management solutions.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Pavenest -->
+      <div class="exp-item">
+        <div class="exp-logo">PV</div>
+        <div class="exp-main">
+          <div class="exp-title">Frontend Developer</div>
+          <div class="exp-company">Pavenest Solution</div>
+          <div class="exp-meta">2022 – 2023 · On-site</div>
+          <ul class="exp-bullets">
+            <li>Delivered production-ready React.js and Vue.js applications with clean, maintainable code.</li>
+            <li>Integrated REST APIs with React Query for efficient data fetching, caching, and optimistic UI patterns.</li>
+            <li>Built fully responsive interfaces using Tailwind CSS with cross-browser compatibility.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Intern -->
+      <div class="exp-item">
+        <div class="exp-logo">UX</div>
+        <div class="exp-main">
+          <div class="exp-title">Frontend Developer Intern</div>
+          <div class="exp-company">Urexotech</div>
+          <div class="exp-meta">2022 · Internship</div>
+          <ul class="exp-bullets">
+            <li>Mastered React.js fundamentals, Hooks, and functional programming patterns in a production codebase.</li>
+            <li>Developed UI components with focus on accessibility, UX, and systematic debugging discipline.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ PROJECTS ══ -->
+  <div class="card">
+    <div class="section-head"><h2>Featured Projects</h2></div>
+    <div class="section-body">
+      <div class="projects-grid">
+
+        <div class="proj-card">
+          <div class="proj-name">🔗 LinkyBuddy</div>
+          <a href="https://linkybuddy.com" target="_blank" class="proj-url">linkybuddy.com ↗</a>
+          <p class="proj-desc">Full-stack link-in-bio &amp; marketing tool. Built and launched for current agency from zero to production.</p>
+          <div class="proj-tech">
+            <span class="tech-pill">Next.js 14</span>
+            <span class="tech-pill">TypeScript</span>
+            <span class="tech-pill">Tailwind CSS</span>
+            <span class="tech-pill">Vercel</span>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-name">🤖 AI Website Audit Tool</div>
+          <p class="proj-desc">Automated SEO &amp; performance analysis with LLM-powered recommendations via streaming server actions.</p>
+          <div class="proj-tech">
+            <span class="tech-pill">Next.js</span>
+            <span class="tech-pill">OpenAI API</span>
+            <span class="tech-pill">Server Actions</span>
+            <span class="tech-pill">TypeScript</span>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-name">💬 Reddit Help Chatbot</div>
+          <p class="proj-desc">AI-powered Q&amp;A assistant with RAG patterns and real-time Reddit data fetching integrated in Next.js.</p>
+          <div class="proj-tech">
+            <span class="tech-pill">Next.js</span>
+            <span class="tech-pill">LLM API</span>
+            <span class="tech-pill">RAG</span>
+            <span class="tech-pill">React Query</span>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-name">🏆 AI Scoreboard</div>
+          <p class="proj-desc">Dynamic ranking system with AI-generated analysis, SSR for SEO performance, and real-time UI updates.</p>
+          <div class="proj-tech">
+            <span class="tech-pill">Next.js SSR</span>
+            <span class="tech-pill">AI Integration</span>
+            <span class="tech-pill">Zustand</span>
+            <span class="tech-pill">Tailwind CSS</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SKILLS ══ -->
+  <div class="card">
+    <div class="section-head"><h2>Technical Skills</h2></div>
+    <div class="section-body">
+      <div class="skills-grid">
+
+        <div>
+          <p class="skill-group-title">Core Stack</p>
+          <div class="skill-tags">
+            <span class="skill-tag primary">Next.js</span>
+            <span class="skill-tag primary">React.js</span>
+            <span class="skill-tag primary">TypeScript</span>
+            <span class="skill-tag">JavaScript ES6+</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="skill-group-title">Styling &amp; UI</p>
+          <div class="skill-tags">
+            <span class="skill-tag primary">Tailwind CSS</span>
+            <span class="skill-tag">CSS Modules</span>
+            <span class="skill-tag">Styled Components</span>
+            <span class="skill-tag">Responsive Design</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="skill-group-title">State &amp; Data</p>
+          <div class="skill-tags">
+            <span class="skill-tag primary">React Query</span>
+            <span class="skill-tag">Zustand</span>
+            <span class="skill-tag">Redux</span>
+            <span class="skill-tag">Context API</span>
+            <span class="skill-tag">REST APIs</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="skill-group-title">AI &amp; Integrations</p>
+          <div class="skill-tags">
+            <span class="skill-tag primary">OpenAI API</span>
+            <span class="skill-tag">LLM Integration</span>
+            <span class="skill-tag">n8n Automation</span>
+            <span class="skill-tag">RAG Patterns</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="skill-group-title">Performance</p>
+          <div class="skill-tags">
+            <span class="skill-tag">SSR / SSG / ISR</span>
+            <span class="skill-tag">Lazy Loading</span>
+            <span class="skill-tag">Code Splitting</span>
+            <span class="skill-tag">Memoization</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="skill-group-title">Tooling &amp; Deploy</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Vercel</span>
+            <span class="skill-tag">Git / GitHub</span>
+            <span class="skill-tag">Webpack</span>
+            <span class="skill-tag">WordPress</span>
+            <span class="skill-tag">Vue.js</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ EDU + LANGUAGES TWO-COL ══ -->
+  <div class="two-col">
+
+    <div class="card">
+      <div class="section-head"><h2>Education</h2></div>
+      <div class="section-body">
+        <div class="edu-item">
+          <div class="edu-icon">🎓</div>
+          <div>
+            <div class="edu-degree">Higher Secondary Certificate (HSC)</div>
+            <div class="edu-school">Digendra Barman Degree College, Sunamgonj</div>
+            <div class="edu-year">Graduated 2024</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-head"><h2>Languages</h2></div>
+      <div class="section-body">
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:18px;">🇧🇩</span>
+            <div>
+              <div style="font-size:14px;font-weight:600;color:var(--li-ink);">Bengali</div>
+              <div style="font-size:12px;color:var(--li-muted);">Native proficiency</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:18px;">🇬🇧</span>
+            <div>
+              <div style="font-size:14px;font-weight:600;color:var(--li-ink);">English</div>
+              <div style="font-size:12px;color:var(--li-muted);">Professional working proficiency</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <div class="card">
+    <div class="resume-footer">
+      Available for <strong>Next.js Developer</strong> roles · Remote-first · getshrabon@gmail.com · Last updated June 2025
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
